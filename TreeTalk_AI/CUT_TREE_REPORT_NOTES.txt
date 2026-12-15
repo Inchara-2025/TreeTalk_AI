@@ -1,0 +1,18 @@
+TreeTalk AI - registration reference photos + Help (cut tree report)
+
+1) Register page: 4 required reference photos (side view, 2 x surroundings, full tree).
+   Stored in new table tree_reference_photos (file in uploads, SHA-256 + 256-bit dHash in the DB).
+   File names are random and never returned by any API.
+2) "Help" button (before the profile icon) -> #help page: choose the tree (nearby list or code),
+   upload cut tree/stump, 2 x surroundings, full photo of the cut tree.  POST /api/tree-cut-reports
+3) Verification: each report photo is compared (ORB features + RANSAC) with ALL registration photos.
+   Verified only if: logged in, within 250 m of the tree (env CUT_REPORT_MAX_DISTANCE_M), no photo is a
+   re-upload of a registration photo, BOTH surroundings photos match and at least 3 of 4 match.
+   5 failed reports per user/tree/day, then blocked.
+4) If verified: every active guardian's end_date = now, pending swap/help requests are cancelled, tree is
+   marked cut (cut_reported_at; hidden from Nearby/Adopt, cannot be adopted). The existing background worker
+   then completes each adoption and creates letter, AI tree history and video (the letter/history mention the
+   tree was cut); certificate + documents are on each guardian's dashboard and profile.
+5) requirements.txt: added opencv-python-headless  ->  run: pip install -r requirements.txt
+   (Without it a weaker Pillow-only comparison is used.)
+Trees registered BEFORE this update only have their one original photo, so reports for them will usually fail.

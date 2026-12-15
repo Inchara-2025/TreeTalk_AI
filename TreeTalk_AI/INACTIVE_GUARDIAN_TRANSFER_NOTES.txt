@@ -1,0 +1,11 @@
+Inactive guardian transfer
+--------------------------
+A guardian with a task overdue by more than INACTIVE_WARN_DAYS (default 7) gets a warning on their dashboard.
+If the task is still overdue INACTIVE_GRACE_DAYS (default 3) after the warning, the guardianship is released:
+  - adoption ends (status "released"), unfinished tasks are cancelled, pending swap/help requests cancelled
+  - a remaining co-guardian is promoted to main
+  - the slot reopens: the tree shows in Nearby > Available for adoption with a "Needs a new guardian" tag (30 days)
+  - completed tasks, points and the missed tasks (Trust Score) stay on the guardian's record
+Checked by the existing background worker every INACTIVE_CHECK_SECONDS (default 300).
+Files: backend/app/services/inactivity.py (new), main.py, models/tree.py, database.py, routes/trees.py, frontend/static/js/app.js
+Also fixed: routes/trees.py now imports trust_score (the dashboard raised NameError without it).

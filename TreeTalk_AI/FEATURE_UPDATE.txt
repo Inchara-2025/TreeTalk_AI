@@ -1,0 +1,105 @@
+TreeTalk AI feature update
+==========================
+
+1. Two-way tree conversation
+- Open a tree profile and select “Talk to this tree”.
+- Type a message in the message box and press Enter or Send.
+- Select a language from the language menu.
+- The backend now discovers a Flash model enabled for the configured Gemini API key if the configured model returns 404, then retries the conversation.
+- A valid Gemini API key is still required for real AI conversations. The .env file must be in the TreeTalk_AI project root; do not put the key in .env.example.
+
+2. AI tree health monitoring
+- A guardian can open a registered tree profile on the device used to adopt it.
+- In “Tree health monitoring”, choose a recent tree photograph and select “Analyse tree health”.
+- AI records visible observations such as yellow leaves, spots, holes, wilting or damaged branches, suggests safe next steps, and saves the photo and result in the tree profile.
+- The latest 12 observations are shown in the profile as a dated health history.
+- The existing guardian care plan already includes a recurring photo task every 30 days.
+- Photo analysis is an observation aid, not a professional diagnosis.
+
+3. Existing data
+- A new health_observations database table is created automatically when the app starts. Existing tree, guardian and task data are not intentionally deleted.
+
+GUARDIAN REWARDS / CONTRIBUTION TRACKING
+- The private guardian dashboard now shows points, level progress, earned/locked badges, and contribution history.
+- Only tasks whose proof verification status is `verified` earn points.
+- Point values: watering = 10, photo monitoring = 5, branch care = 15, disease/health check = 10.
+- Badges: First Green Step (1 verified task), Green Helper (5), Tree Champion (10), Guardian Hero (25).
+- Guardian levels advance for every 50 verified points.
+- Tasks marked needs_review or unchecked remain in contribution history but earn 0 points.
+
+
+Adoption duration update: The adoption form keeps the existing 1 month, 3 months, 6 months, and 1 year options, and adds a separate 1-minute testing option. Selecting 1 minute sends duration_minutes=1; month-based selections retain their original duration and expiry calculation. Existing database rows are preserved; the duration_minutes column is added safely at startup.
+
+Additional guardian management features:
+- Each newly joined active guardian receives one weekly watering day, starting from the adoption weekday (see the December 2026 notes below). A freed day is reused when a guardian's adoption ends.
+- The tree page and guardian dashboard show the weekly watering schedule.
+- Guardian records show Active or Completed status.
+- Expired guardians can still open their read-only dashboard from the adopting device to view completion status and generated documents; task completion remains blocked after expiry.
+- Separate View Thank-You Letter and View AI Tree History buttons are shown after completion.
+- Completion document generation retries failed/pending jobs at 60-second intervals.
+- In hybrid mode, chat/document generation tries Ollama first and falls back to Gemini if Ollama is unavailable.
+- Existing four adoption durations and the additional one-minute test duration are retained.
+
+Notes:
+- Weekly watering days are assigned to active guardians in the order they adopt. The schedule is informational; guardians should check soil moisture and local weather before watering.
+- AI documents use recorded tree/care data and may report that no care tasks were recorded. They must not be treated as a professional arborist diagnosis.
+
+
+OPTIONAL USER PROFILES + ACCOUNT EXPERIENCE
+- Registration remains minimal: name, email and password only.
+- After login, use "My profile" to optionally add a display name, profile photo,
+  short bio, location, education, occupation, skills and interests.
+- Every profile field is optional; profile visibility can be switched off.
+- Profile photos accept JPG, PNG and WEBP, up to 5 MB.
+- Public profile pages are available at /profile/{user_id}; the editor provides
+  a copy-link action. Private profiles return an unavailable response.
+- Public profile API responses never include email or password data.
+- Existing users are migrated safely at startup; existing accounts and records
+  are preserved. Profile photo files are stored under uploads/profile_photos.
+- New profile columns are added using the existing safe startup migration.
+
+15 NOVEMBER 2026 FIX
+- Centered the authentication modal using CSS grid, including the authentication-required screen override.
+- Fixed completion document generation: AI-generated documents are used when available; a factual fallback letter and history are saved when AI is unavailable or malformed.
+- Completion documents now include guardian name, tree name, adoption duration and dates, and only verified care activity records.
+- Added a download button for the thank-you letter and AI tree history.
+
+
+NEW SIGNATURE FEATURES
+1) Tree Voice Diary: GET /api/trees/{tree_id}/voice-diary?language=en|kn|hi|ta|te|ml|mr|bn
+   Builds a first-person diary from stored adoption data, verified completed care tasks,
+   and saved health observations. Browser speech playback uses the selected language voice.
+   A matching operating-system/browser voice must be installed; no fallback language is used.
+2) Explainable Adoption Matching: GET /api/recommendations/trees
+   Optional query parameters: species, duration_months, care_day, lat, lng, radius_m.
+   Returns available trees with a match score, reasons, and available guardian slots.
+   The score is a transparent preference heuristic, not a trained ML prediction.
+
+Nearby task-help workflow (API support added)
+- A sole guardian can list public registered accounts whose profile location exactly matches the tree's recorded city/area.
+- The guardian can send a request for a specific pending task. The task remains with the guardian until acceptance.
+- The recipient can view pending requests through GET /api/task-help-requests/inbox and accept/decline through POST /api/task-help-requests/{request_id}/respond.
+- Acceptance creates a linked co-guardian record through the original guardian's remaining term and transfers the pending task to that helper. Declining leaves the task unchanged.
+- Both users must have accounts; the recipient must have a public profile and matching location. This release exposes the workflow through API endpoints; a dedicated in-app inbox/acceptance screen is not included yet.
+
+
+LATEST FIXES — DECEMBER 2026
+1. Pending tasks now show "Assign to Others" when another active guardian exists.
+   The selected pending task is transferred to that guardian and appears on their dashboard.
+   Completed tasks are not eligible for reassignment and remain in care history.
+2. Weekly watering days now rotate from the adoption weekday using India local time.
+   A Thursday adoption is assigned Thursday; additional guardians receive the next
+   unused weekdays. The first watering task is due on the adoption day.
+3. Thank-you video generation resolves the original registration photograph from
+   the tree profile (Tree.photo_path) first, including legacy path formats and the
+   registered tree-code filename. It does not require another photo upload and does
+   not substitute another guardian's task-proof image for the registered photo.
+
+
+LATEST REQUESTED UI/FEATURE UPDATE
+- Pending task action now calls the two-way swap endpoint: the selected guardian receives your selected pending task, and your dashboard receives that guardian's next pending task. Completed tasks are not eligible.
+- Tree Talk includes browser microphone dictation and uses the selected language for speech recognition when supported by the browser.
+- Suggested conversation prompts now change to the selected language (English, Kannada, Hindi, Tamil, Telugu, Malayalam, Marathi or Bengali).
+- Thank-you narration introduces the tree and its ecological benefits first, then mentions the guardians, adoption dates/duration and verified care history. Non-English narration translates the same factual introduction.
+- Thank-you video generation displays a staged animated waiting experience while rendering.
+- Login already uses email and password only; the account name field is shown only during account creation.

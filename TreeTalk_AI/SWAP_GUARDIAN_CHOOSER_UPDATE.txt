@@ -1,0 +1,24 @@
+TreeTalk AI - Guardian Swap Chooser Update
+
+Changes:
+- Removed the guardian dropdown from pending care tasks and the weekly watering schedule.
+- Clicking "Choose Guardian to Swap" opens a profile-card panel.
+- The panel lists other active guardians of the same tree, excluding the signed-in guardian.
+- Each same-tree guardian card shows available public profile details and whether they have a pending task to exchange.
+- The panel also lists public-profile users in the same recorded city/area who are active guardians of other trees.
+- Nearby helper requests remain disabled until every other active guardian of this tree has rejected the swap request(s).
+- A swap request does not move either task until the selected guardian accepts.
+- Accepting a swap exchanges the two pending task assignments; completed tasks are not eligible.
+- Nearby help requests still require acceptance. The recipient is validated as an active guardian of another tree in the same recorded location.
+
+Privacy:
+- Profile details are shown only when the user's profile is public.
+- Private profiles do not expose bio, education, occupation, skills, interests or profile photo.
+- Guardian selection never includes the current guardian as a recipient.
+
+Validation performed:
+- Python syntax compilation for backend/app/routes/trees.py.
+- JavaScript syntax check for frontend/static/js/app.js.
+- Backend route module import check.
+
+NOTE (current behaviour): nearby care help is an independent option. A guardian can request it for a pending task at any time; it does not require other guardians to reject a swap first.

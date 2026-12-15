@@ -1,0 +1,7 @@
+Watering rota (every 3rd day, guardians take turns)
+- Day 1 = first guardian, day 4 = second, day 7 = third, day 10 = first again (2 days gap between turns).
+- 1 guardian: every 3rd day. 2 guardians: alternate every 3rd day.
+- A turn is due from 12:00 am India time on its day, and a late completion never changes the guardian's turn order.
+- Turns are re-balanced when a guardian joins or is released. One-off nearby helpers are not part of the rota.
+- Existing trees keep their old weekly dates until a guardian joins/leaves or completes a watering.
+Files: backend/app/services/rota.py (new), routes/trees.py (adopt, complete, labels), services/inactivity.py, frontend/static/js/app.js

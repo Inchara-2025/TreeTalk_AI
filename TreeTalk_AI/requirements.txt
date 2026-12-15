@@ -1,0 +1,14 @@
+fastapi==0.162.0
+uvicorn==0.54.0
+SQLAlchemy==2.1.6
+PyMySQL==1.2.3
+pydantic==2.14.2
+Jinja2==3.1.6
+python-multipart==0.0.33
+python-dotenv==1.2.4
+pillow==13.0.0
+gTTS>=2.5.4
+edge-tts>=7.0.0
+imageio-ffmpeg>=0.5.1
+
+opencv-python-headless>=4.9

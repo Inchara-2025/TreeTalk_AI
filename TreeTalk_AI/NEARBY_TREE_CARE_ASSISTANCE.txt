@@ -1,0 +1,28 @@
+NEARBY TREE CARE ASSISTANCE
+
+This project includes a separate nearby-help workflow in addition to same-tree task swaps.
+
+Requester flow:
+1. Open a pending task and choose a guardian from the task helper chooser.
+2. Same-tree guardians are offered for a task swap first.
+3. Nearby public-profile guardians who actively guard another tree are offered for one-off help after same-tree guardians have all rejected.
+4. The requester sends a help request. The original task remains assigned to the requester until acceptance.
+
+Recipient flow:
+1. The recipient opens their account and loads Nearby Care Requests.
+2. The request card shows tree name and ID, photo when available, task, instructions, requester, location, due date and map link.
+3. The recipient accepts or rejects.
+4. On acceptance, the task is assigned to a temporary helper guardianship for the remaining task period. The requester remains the tree's adopter; no adoption ownership is transferred. The recipient's own tree tasks are not changed.
+5. The helper completes the task using the normal photo-proof workflow.
+
+Safety:
+- The server validates the recipient and prevents self-help requests.
+- Only pending tasks can be requested.
+- Duplicate pending help requests for a task are blocked.
+- The request is not assigned before acceptance.
+- Rejected requests do not change task ownership.
+- Help request history remains in task_help_requests.
+
+Nearby matching in this version uses the same recorded locality (tree city/area and public guardian profile location), not GPS-distance ranking. The tree's exact registered coordinates are shown on the map after a request is received.
+
+NOTE (current behaviour): nearby care help is an independent option. A guardian can request it for a pending task at any time; it does not require other guardians to reject a swap first.

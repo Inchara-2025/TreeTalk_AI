@@ -1,0 +1,46 @@
+LATEST UPDATE NOTES - 6 DECEMBER 2026
+
+1. Login
+   - Login form contains email and password only.
+   - Registration form contains name, email and password.
+   - Updated frontend asset version to avoid stale browser cache.
+
+2. Task swapping (acceptance required)
+   - Selecting another active guardian creates a pending swap request.
+   - The selected guardian sees the request in their tree dashboard and can Accept or Reject.
+   - Tasks do not change when a request is sent or rejected.
+   - On acceptance, the two selected pending tasks exchange guardian ownership.
+   - Completed tasks cannot be exchanged.
+   - The requester sees sent request statuses in their dashboard.
+   - Weekly watering schedule includes its own task-swap control when the guardian has a pending watering task.
+
+3. Nearby helper escalation
+   - Nearby helpers can be searched for a specific pending task.
+   - If other active guardians exist, every other active guardian must have rejected a swap request for that task and no swap request may remain pending before helper discovery is allowed.
+   - With no other active guardian, nearby helper search is available directly.
+   - Candidate helpers are registered, public-profile users whose saved location matches the tree's recorded city/area. This is city/area matching, not precise GPS-distance ranking.
+   - A help request does not transfer the task until accepted.
+   - Incoming help requests appear in the user's profile panel with Accept/Reject actions.
+   - On acceptance, the helper receives a helper-guardian record and an access token for the assigned task/dashboard.
+
+4. Tree Talk
+   - Fixed the sentence-splitting regex so duplicate sentence filtering uses actual whitespace/newline boundaries.
+   - Added Indic danda punctuation as a sentence boundary.
+   - Tightened instructions to keep replies exclusively in the selected language.
+   - Removed an English greeting suffix that was appended even when Kannada or another language was selected.
+   - Existing language-specific suggestion chips and microphone dictation are retained.
+
+5. Watering schedule
+   - Existing backend schedule assigns the first guardian the India-local weekday on which adoption begins.
+   - The dashboard now provides a task-swap request control alongside the guardian's pending watering assignment.
+
+6. Adoption memories and thank-you media
+   - Existing profile adoption-memory section and saved Guardian letter/video fields are retained.
+   - This update does not reset the database or delete existing uploads.
+
+DATA SAFETY
+- This source ZIP does not include the user's .env, uploads folder or SQLite database.
+- Keep the current database and uploads folder. Copy them into the extracted project as needed.
+- Back up the database and uploads folder before replacing project files.
+
+NOTE (current behaviour): nearby care help is an independent option. A guardian can request it for a pending task at any time; it does not require other guardians to reject a swap first.

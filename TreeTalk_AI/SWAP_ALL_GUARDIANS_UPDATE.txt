@@ -1,0 +1,20 @@
+TreeTalk AI - Swap for ALL guardians (main and co)
+
+Behaviour
+- Every guardian (main or co) can open "Choose Guardian to Swap" and see every other
+  guardian of the tree: name, role, location, public profile details, watering day,
+  guardian-until date and the task they would give in exchange.
+- The chosen guardian gets the request under "Incoming task swap requests" with Accept / Reject.
+- ACCEPT: tasks are exchanged. The accepter sees a message on their dashboard; the sender sees
+  an "accepted" notice naming both tasks (stays until dismissed).
+- REJECT: tasks do not move. The sender sees a "declined" notice, plus suggested nearby adopters
+  (public-profile guardians of other trees in the same locality) and a button that opens the chooser
+  with the nearby section first. Nearby adopters must also accept before anything changes.
+- A guardian who already has a pending request shows "Request pending"; one who declined shows
+  "Declined your request" and "Ask again".
+
+Files changed
+- backend/app/routes/trees.py   (_finish_swap, /task-swap-requests/notices, notice/dismiss, richer cards)
+- backend/app/models/tree.py    (TaskSwapRequest.requester_notice_seen)
+- backend/app/database.py       (auto-adds the new column; old rows default to "seen")
+- frontend/static/js/app.js, frontend/static/css/style.css

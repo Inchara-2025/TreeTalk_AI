@@ -1,0 +1,4 @@
+Only the two requested changes were made:
+1. Replaced frontend/static/images/tree-guardian-hero.webp with the user's supplied tree-protection artwork.
+2. Updated the nearby distance display formatter in frontend/static/js/app.js to show one decimal place in metres, so the frontend no longer rounds backend distance values to whole metres. Backend GPS distance calculations, guardian priority, sorting, database schema/data, and other features were not changed.
+Note: if two trees have identical stored GPS coordinates, their calculated distances can legitimately be identical.

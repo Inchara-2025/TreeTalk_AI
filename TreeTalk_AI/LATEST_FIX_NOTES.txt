@@ -1,0 +1,8 @@
+TreeTalk AI - requested fixes
+
+1. Guardian task swaps: the weekly watering schedule now reads current task ownership directly from the database after an accepted swap. The displayed guardian names and assigned day are based on the exchanged task assignments.
+2. Tree health monitoring privacy: new health-check results are temporary and returned only to the current page that requested them. They are not written to the database or photo storage. A fresh page load/login starts with an empty health-monitoring panel and asks for a new photo.
+3. Tree isolation: tree details and schedules continue to be queried by the selected tree ID, so each tree has its own separate page and records.
+4. Home hero image: the image now fills its framed box cleanly without visible side gaps.
+
+Database note: this update does not delete, reset, migrate, or otherwise modify existing database records. Previously stored health-observation rows, if any, remain untouched but are no longer returned to the UI.

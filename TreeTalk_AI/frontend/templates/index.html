@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b5d3f">
+  <title>TreeTalk AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css?v=20261213-profile-layout-hero-memory-v2">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 21v-6m0 0c-3.5 0-6-2.4-6-5.4 0-1.2.4-2.2 1-3C7 4.7 9.2 3 12 3s5 1.7 5 3.6c.6.8 1 1.8 1 3 0 3-2.5 5.4-6 5.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/></symbol>
+      <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3.5-6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- Top bar -->
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="TreeTalk AI home">
+    <span class="brand-mark"><svg><use href="#i-tree"/></svg></span>
+    <span class="brand-name">TreeTalk <b>AI</b></span>
+  </a>
+  <nav class="desk-nav" aria-label="Main">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#capture" data-nav="capture">Identify</a>
+    <a href="#nearby" data-nav="nearby">Nearby</a>
+    <a href="#mytrees" data-nav="mytrees">My Trees</a>
+  </nav>
+  <button class="loc-chip" id="locChip" type="button" aria-live="polite">
+    <svg><use href="#i-pin"/></svg><span id="locChipText">Location off</span>
+  </button>
+  <div class="auth-area" id="authArea">
+    <div class="auth-out" id="authOut">
+      <button class="btn-sm btn-sm-ghost" id="btnLogin" type="button">Log in</button>
+      <button class="btn-sm btn-sm-solid" id="btnSignup" type="button">Sign up</button>
+    </div>
+    <div class="auth-in" id="authIn" hidden>
+      <button class="btn-sm btn-sm-ghost help-btn" id="btnHelp" type="button" title="Report a tree that has been cut">Help</button>
+      <button class="nav-profile-avatar" id="btnProfile" type="button" aria-label="Open my profile" title="My profile">
+        <img id="navProfilePhoto" alt="" hidden>
+        <svg id="navProfileFallback" aria-hidden="true"><use href="#i-user"/></svg>
+      </button>
+      <button class="btn-sm btn-sm-ghost" id="btnLogout" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. HOME -->
+  <section class="view" id="view-home">
+    <div class="welcome" id="homeWelcome">
+      <p id="welcomeText"></p>
+      <div class="welcome-btns" id="welcomeBtns">
+        <button class="btn btn-primary" id="heroSignup" type="button">Create account</button>
+        <button class="btn btn-ghost-dark" id="heroLogin" type="button">I already have an account</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="hero-text">
+        <span class="eyebrow"><svg><use href="#i-sparkle"/></svg> Identify · Talk · Adopt</span>
+        <h1>Every tree has a story. <em>Let it speak.</em></h1>
+        <p>Snap a photo, let AI identify the species, chat with the tree in your own language and become its guardian.</p>
+        <blockquote class="hero-quote">
+          “Trees give us the air we breathe, the shade we rest beneath, and a future worth protecting.”
+          <span>Adopt a tree. Nurture its life. Leave a greener world.</span>
+        </blockquote>
+      </div>
+      <div class="hero-art" aria-label="A girl and a boy embracing and protecting a tree">
+        <img src="/static/images/tree-guardian-hero.webp" alt="A girl and a boy hugging a large tree in a sunlit green forest" loading="eager">
+        <div class="hero-orbit-label" aria-hidden="true"><span>ADOPT</span><i>•</i><span>NURTURE</span><i>•</i><span>PROTECT</span></div>
+      </div>
+    </div>
+
+    <h2 class="section-title">What would you like to do?</h2>
+    <div class="cards">
+      <a class="card" href="#capture" data-action="camera">
+        <span class="card-ico c1"><svg><use href="#i-camera"/></svg></span>
+        <h3>Take a Photo</h3><p>Use your camera to capture a tree right where you stand.</p>
+        <span class="card-go">Open camera →</span>
+      </a>
+      <a class="card" href="#capture" data-action="gallery">
+        <span class="card-ico c2"><svg><use href="#i-upload"/></svg></span>
+        <h3>Upload Photo</h3><p>Choose an existing picture from your gallery or files.</p>
+        <span class="card-go">Choose photo →</span>
+      </a>
+      <a class="card" href="#nearby">
+        <span class="card-ico c3"><svg><use href="#i-pin"/></svg></span>
+        <h3>Explore Nearby Trees</h3><p>Discover trees registered by the community around you.</p>
+        <span class="card-go">View nearby →</span>
+      </a>
+      <a class="card" href="#mytrees">
+        <span class="card-ico c4"><svg><use href="#i-tree"/></svg></span>
+        <h3>My Trees</h3><p>Keep track of every tree you have identified or adopted.</p>
+        <span class="card-go">Open collection →</span>
+      </a>
+    </div>
+
+    <h2 class="section-title">How it works</h2>
+    <ol class="steps">
+      <li><b>1</b><div><h4>Capture &amp; locate</h4><p>Take a photo and share your GPS position.</p></div></li>
+      <li><b>2</b><div><h4>Identify</h4><p>AI names the species and checks for duplicates.</p></div></li>
+      <li><b>3</b><div><h4>Talk</h4><p>Chat with the tree in Kannada, Hindi, English and more.</p></div></li>
+      <li><b>4</b><div><h4>Adopt</h4><p>Become a guardian for 1 month up to a year.</p></div></li>
+    </ol>
+
+
+  </section>
+
+  <!-- 2 + 3. CAPTURE & LOCATION -->
+  <section class="view" id="view-capture" hidden>
+    <div class="page-head">
+      <h1>Identify a Tree</h1>
+      <p>Add a photo and your location. The photo is used for AI identification and future health analysis.</p>
+    </div>
+
+    <div class="capture-grid">
+      <div class="panel">
+        <div class="panel-title"><span class="num">1</span> Tree photograph</div>
+        <div class="dropzone" id="dropzone">
+          <img id="preview" alt="Selected tree photo" hidden>
+          <div class="dz-empty" id="dzEmpty">
+            <span class="dz-ico"><svg><use href="#i-tree"/></svg></span>
+            <strong>No photo yet</strong>
+            <small>Include the whole tree and its leaves. Good light helps accuracy.</small>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnCamera" type="button"><svg><use href="#i-camera"/></svg>Take a Photo</button>
+          <button class="btn btn-ghost-dark" id="btnGallery" type="button"><svg><use href="#i-upload"/></svg>Upload Photo</button>
+        </div>
+        <button class="link-btn" id="btnRemove" type="button" hidden>Remove photo</button>
+        <input type="file" id="inputCamera" accept="image/*" capture="environment" hidden>
+        <input type="file" id="inputGallery" accept="image/*" hidden>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="num">2</span> Tree location</div>
+        <div class="loc-card" id="locCard" data-state="idle">
+          <span class="loc-ico"><svg><use href="#i-pin"/></svg></span>
+          <div class="loc-body">
+            <strong id="locTitle">Location not shared</strong>
+            <p id="locDesc">Allow GPS access to register this tree and check whether it was already uploaded.</p>
+            <p class="place" id="placeLine" hidden></p>
+            <dl class="coords" id="coords" hidden>
+              <div><dt>Latitude</dt><dd id="latVal">–</dd></div>
+              <div><dt>Longitude</dt><dd id="lngVal">–</dd></div>
+              <div><dt>Accuracy</dt><dd id="accVal">–</dd></div>
+            </dl>
+          </div>
+        </div>
+        <button class="btn btn-ghost-dark full" id="btnLocate" type="button"><svg><use href="#i-pin"/></svg><span>Allow Location Access</span></button>
+
+        <ul class="why">
+          <li><svg><use href="#i-check"/></svg>Locate registered trees</li>
+          <li><svg><use href="#i-check"/></svg>Spot repeated uploads of the same tree</li>
+          <li><svg><use href="#i-check"/></svg>Display trees near you</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="submit-bar">
+      <div class="readiness"><span class="dot" id="dotPhoto"></span>Photo <span class="dot" id="dotLoc"></span>Location</div>
+      <button class="btn btn-primary btn-lg" id="btnIdentify" type="button" disabled><svg><use href="#i-sparkle"/></svg>Identify Tree</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="view" id="view-result" hidden>
+    <div class="page-head"><h1>Identification result</h1><p>Review what the AI found, then register the tree.</p></div>
+    <div class="tree-hero panel" id="resHero"></div>
+    <div class="panel followup" id="followBox" hidden></div>
+    <div class="panel regphotos" id="regPhotosBox"></div>
+    <div class="dup" id="dupBox"></div>
+    <div class="submit-bar">
+      <a class="btn btn-ghost-dark" href="#capture">Retake photo</a>
+      <button class="btn btn-primary btn-lg" id="btnRegister" type="button"><svg><use href="#i-tree"/></svg><span>Register this tree</span></button>
+    </div>
+  </section>
+
+  <!-- HELP: report a cut tree -->
+  <section class="view" id="view-help" hidden>
+    <div class="page-head"><h1>Help: report a cut tree</h1>
+      <p>If a registered tree has been cut down, upload fresh photos taken where it stood. If they match the photos taken when the tree was registered, every guardian's adoption is completed and each gets a thank-you letter, certificate, AI tree history and video.</p></div>
+    <div class="panel" id="helpBox"></div>
+  </section>
+
+  <!-- TREE PAGE -->
+  <section class="view" id="view-tree" hidden><div id="treeBox"></div></section>
+
+  <!-- TREE TALKS -->
+  <section class="view" id="view-talk" hidden>
+    <div class="chat-head">
+      <a class="back" href="#mytrees" id="talkBack" aria-label="Back to tree">←</a>
+      <span class="avatar"><svg><use href="#i-tree"/></svg></span>
+      <div class="ch-title"><strong id="talkName">Tree</strong><small id="talkSci"></small></div>
+      <select id="talkLang" aria-label="Language"></select>
+      <button class="icon-btn" id="talkVoice" type="button" aria-pressed="true" title="Voice output on"><svg><use href="#i-speaker"/></svg></button>
+    </div>
+    <div class="demo-banner" id="talkDemo" hidden><b>Sample replies.</b> Add a free <code>GEMINI_API_KEY</code> to <code>.env</code> for real conversations.</div>
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="chips" id="chatChips"></div>
+    <div class="chat-input">
+      <input id="chatText" maxlength="500" placeholder="Say something to the tree…" autocomplete="off" aria-label="Message">
+      <button class="btn btn-ghost-dark" id="chatMic" type="button" aria-label="Speak to the tree">🎙 Speak</button>
+      <button class="btn btn-primary" id="chatSend" type="button" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ADOPT -->
+  <section class="view" id="view-adopt" hidden>
+    <div class="page-head"><h1 id="adoptTitle">Adopt this tree</h1><p id="adoptIntro">Become a guardian and promise to care for it. The first guardian is the main guardian; others join as co-guardians.</p></div>
+    <div class="panel mini" id="adoptSummary"></div>
+    <div class="panel" id="adoptForm">
+      <label class="field"><span>Your name</span><input id="adName" maxlength="80" autocomplete="name" placeholder="e.g. Rajesh"></label>
+      <div class="field-label">Adoption duration</div>
+      <div class="durations" role="radiogroup" aria-label="Adoption duration">
+        <label class="dur"><input type="radio" name="dur" value="minute"><span><b>1</b>minute <small>Testing</small></span></label>
+        <label class="dur"><input type="radio" name="dur" value="1"><span><b>1</b>month</span></label>
+        <label class="dur"><input type="radio" name="dur" value="3" checked><span><b>3</b>months</span></label>
+        <label class="dur"><input type="radio" name="dur" value="6"><span><b>6</b>months</span></label>
+        <label class="dur"><input type="radio" name="dur" value="12"><span><b>1</b>year</span></label>
+      </div>
+      <label class="field"><span>Your promise to the tree <small>(optional)</small></span>
+        <textarea id="adMsg" maxlength="500" rows="4" placeholder="I promise to visit you, keep you watered and protect you…"></textarea>
+        <small class="count" id="adCount">0 / 500</small></label>
+      <label class="check"><input type="checkbox" id="adShow" checked>
+        <span><b>Show my first name publicly</b><small>Other people see only your first name and your promise. Untick to appear as “Anonymous guardian”. Your full name is never shown.</small></span></label>
+      <button class="btn btn-primary btn-lg full" id="btnAdopt" type="button"><svg><use href="#i-heart"/></svg><span id="btnAdoptText">Become a Guardian</span></button>
+    </div>
+    <div class="panel success" id="adoptDone" hidden></div>
+    <h2 class="section-title">Guardians</h2>
+    <div id="guardianList"></div>
+  </section>
+
+  <!-- TREE DASHBOARD (guardian only) -->
+  <section class="view" id="view-dashboard" hidden>
+    <div class="page-head"><h1>Tree dashboard</h1><p>Your care tasks for this tree. Only you can see this page.</p></div>
+    <div id="dashBox"></div>
+  </section>
+
+  <!-- NEARBY -->
+  <section class="view" id="view-nearby" hidden>
+    <div class="page-head"><h1>Explore Nearby Trees</h1><p>Trees registered close to your current position.</p></div>
+    <div class="seg" role="tablist" aria-label="Filter trees">
+      <button class="seg-btn active" id="fltAll" type="button" role="tab" aria-selected="true">All nearby</button>
+      <button class="seg-btn" id="fltAvail" type="button" role="tab" aria-selected="false">Available for adoption</button>
+    </div>
+    <div class="panel empty" id="nearEmpty">
+      <span class="dz-ico"><svg><use href="#i-pin"/></svg></span>
+      <h3 id="nearTitle">Share your location to see nearby trees</h3>
+      <p id="nearDesc">We use your GPS position to find trees registered around you.</p>
+      <button class="btn btn-primary" id="btnNearLocate" type="button"><svg><use href="#i-pin"/></svg>Allow Location Access</button>
+    </div>
+    <div class="tree-list" id="nearList"></div>
+  </section>
+
+  <!-- MY TREES -->
+  <section class="view" id="view-mytrees" hidden>
+    <div class="page-head"><h1>My Trees</h1><p>Manage trees you registered and your adoption journeys.</p></div>
+    <div class="my-tree-tabs" role="tablist" aria-label="My tree categories">
+      <button class="my-tree-tab active" id="myTabRegistered" type="button" role="tab" aria-selected="true" data-my-category="registered">Trees Registered by You</button>
+      <button class="my-tree-tab" id="myTabCompleted" type="button" role="tab" aria-selected="false" data-my-category="completed">Adoption Completed Trees</button>
+      <button class="my-tree-tab" id="myTabCurrent" type="button" role="tab" aria-selected="false" data-my-category="current">Currently Adopted Trees</button>
+    </div>
+    <div class="panel empty" id="myEmpty" hidden>
+      <span class="dz-ico"><svg><use href="#i-tree"/></svg></span>
+      <h3 id="myEmptyTitle">No registered trees yet</h3>
+      <p id="myEmptyDesc">Trees you register while logged in will appear here.</p>
+      <a class="btn btn-primary" href="#capture" data-action="camera"><svg><use href="#i-camera"/></svg>Register a Tree</a>
+    </div>
+    <div class="tree-list" id="myList"></div>
+  </section>
+
+</main>
+
+<footer class="footer"><p>Made with 💚 for a greener future · TreeTalk AI</p></footer>
+
+<!-- Mobile bottom nav -->
+<nav class="tabbar" aria-label="Main">
+  <a href="#home" data-nav="home"><svg><use href="#i-home"/></svg><span>Home</span></a>
+  <a href="#capture" data-nav="capture"><svg><use href="#i-camera"/></svg><span>Identify</span></a>
+  <a href="#nearby" data-nav="nearby"><svg><use href="#i-pin"/></svg><span>Nearby</span></a>
+  <a href="#mytrees" data-nav="mytrees"><svg><use href="#i-tree"/></svg><span>My Trees</span></a>
+</nav>
+
+<!-- Location permission dialog -->
+<div class="modal" id="locModal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-box">
+    <span class="loc-ico big"><svg><use href="#i-pin"/></svg></span>
+    <h3 id="mTitle">Allow TreeTalk AI to use your location?</h3>
+    <p>We record the latitude and longitude of the tree to map it, detect duplicate uploads and show trees nearby. Your browser will ask for final permission.</p>
+    <div class="btn-row">
+      <button class="btn btn-ghost-dark" id="mNo" type="button">Not now</button>
+      <button class="btn btn-primary" id="mYes" type="button">Allow</button>
+    </div>
+  </div>
+</div>
+
+<!-- Complete-task dialog -->
+<div class="modal" id="taskModal" hidden role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+  <form class="modal-box task-box" id="taskForm">
+    <h3 id="tmTitle">Task</h3>
+    <p id="tmDesc"></p>
+    <label class="field" id="tmPhotoWrap"><span>Photograph as proof</span>
+      <input type="file" id="tmPhoto" accept="image/*" capture="environment" required></label>
+    <img id="tmPreview" class="tm-preview" alt="" hidden>
+    <label class="field"><span>What did you see? <small>(optional)</small></span>
+      <textarea id="tmNote" maxlength="500" rows="3" placeholder="Write only what you observed."></textarea></label>
+    <label class="check"><input type="checkbox" id="tmFlag"><span><b>I noticed something concerning</b></span></label>
+    <div class="btn-row">
+      <button class="btn btn-ghost-dark" id="tmCancel" type="button">Cancel</button>
+      <button class="btn btn-primary" id="tmSave" type="submit">Mark as done</button>
+    </div>
+  </form>
+</div>
+
+<!-- Sign up / Log in dialog -->
+<div class="modal auth-screen" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <section class="auth-intro" aria-label="TreeTalk AI introduction">
+    <div class="auth-brand-mark">🌱</div>
+    <div class="auth-brand-name">TreeTalk <span>AI</span></div>
+    <p class="auth-tagline">A Multilingual Tree Communication<br> &amp; Adoption Platform</p>
+    <div class="auth-values"><span>🌿 Adopt a Tree</span><i></i><span>♡ Track Health</span><i></i><span>✦ Earn Rewards</span></div>
+  </section>
+  <form class="modal-box auth-box" id="authForm" novalidate>
+    <button class="auth-x" id="authClose" type="button" aria-label="Close">×</button>
+    <div class="auth-panel-brand"><span>🌱</span> TreeTalk <b>AI</b></div>
+    <h3 id="authTitle">Welcome back</h3>
+    <p id="authSub">Log in to your TreeTalk AI account.</p>
+    <div class="seg auth-seg" role="tablist" aria-label="Account">
+      <button class="seg-btn active" id="tabLogin" type="button" role="tab" aria-selected="true">Log in</button>
+      <button class="seg-btn" id="tabSignup" type="button" role="tab" aria-selected="false">Create account</button>
+    </div>
+    <label class="field" id="fldName" hidden><span>Your name</span>
+      <input id="auName" maxlength="80" autocomplete="name" placeholder="e.g. Rajesh"></label>
+    <label class="field"><span>Email</span>
+      <input id="auEmail" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required></label>
+    <label class="field"><span>Password <small id="pwHint" hidden>(at least 8 characters)</small></span>
+      <input id="auPass" type="password" maxlength="128" autocomplete="current-password" required></label>
+    <p class="auth-forgot" id="forgotWrap"><button type="button" id="forgotPassword">Forgot password?</button></p>
+    <p class="auth-err" id="authErr" role="alert" hidden></p>
+    <button class="btn btn-primary btn-lg full auth-submit" id="authSubmit" type="submit">Log in <span aria-hidden="true">→</span></button>
+    <p class="auth-switch-copy" id="authSwitchCopy">New to TreeTalk AI? <button type="button" id="authSwitchSignup">Create an account</button></p>
+  </form>
+</div>
+
+
+
+<!-- Full-screen reward celebration -->
+<div class="achievement-overlay" id="achievementOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="achievementTitle">
+  <div class="achievement-confetti" aria-hidden="true">✦　✧　✦　✧　✦</div>
+  <div class="achievement-card">
+    <button class="achievement-close" id="achievementClose" type="button" aria-label="Close">×</button>
+    <div class="achievement-kicker">TREETALK AI · YOUR IMPACT</div>
+    <div class="achievement-medal" id="achievementMedal">🌱</div>
+    <p class="achievement-overline">TASK COMPLETED</p>
+    <h2 id="achievementTitle">Wonderful work!</h2>
+    <p class="achievement-task" id="achievementTask">Your care makes a difference.</p>
+    <div class="achievement-points" id="achievementPoints">+5 points</div>
+    <p class="achievement-message" id="achievementMessage">Every small act helps your tree thrive.</p>
+    <button class="btn btn-primary btn-lg full" id="achievementContinue" type="button">Continue</button>
+  </div>
+</div>
+
+<!-- My Profile dashboard -->
+<div class="modal profile-dashboard-modal" id="profileModal" hidden role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+  <div class="modal-box profile-box profile-dashboard">
+    <button class="auth-x" id="profileClose" type="button" aria-label="Close">×</button>
+    <header class="profile-dashboard-head">
+      <span class="profile-dashboard-kicker">TREETALK AI · YOUR SPACE</span>
+      <h3 id="profileTitle">My Profile</h3>
+      <p>Manage your details, community requests and adoption memories.</p>
+    </header>
+    <nav class="profile-tabs" role="tablist" aria-label="My profile sections">
+      <button class="profile-tab active" type="button" role="tab" aria-selected="true" aria-controls="profileTabDetails" data-profile-tab="details">Profile details</button>
+      <button class="profile-tab" type="button" role="tab" aria-selected="false" aria-controls="profileTabRequests" data-profile-tab="requests">Care requests</button>
+      <button class="profile-tab" type="button" role="tab" aria-selected="false" aria-controls="profileTabMemories" data-profile-tab="memories">Adoption memories</button>
+    </nav>
+    <section class="profile-tab-panel" id="profileTabDetails" role="tabpanel">
+      <div class="profile-section-intro"><h4>Account details</h4><p>Your registered account information and profile details.</p></div>
+      <form id="profileForm">
+        <div class="profile-photo-row">
+          <img id="profilePreview" alt="Profile photo preview" src="" hidden>
+          <label class="field"><span>Profile photo (JPG, PNG or WEBP · max 5 MB)</span><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        </div>
+        <label class="field"><span>Name</span><input id="profileName" type="text" readonly></label>
+        <label class="field"><span>Email</span><input id="profileEmail" type="email" readonly></label>
+        <div class="profile-password-state"><span class="profile-lock">🔒</span><div><b>Password</b><small>Your password is securely stored and cannot be retrieved or displayed. Use the eye icon to view this security notice.</small></div></div>
+        <label class="field"><span>Password</span><div class="password-input-wrap"><input id="profilePasswordDisplay" type="password" value="••••••••" readonly aria-describedby="profilePasswordNote"><button class="password-eye" id="profilePasswordEye" type="button" aria-label="Explain password protection" aria-controls="profilePasswordNote">◉</button></div></label>
+        <small class="profile-note" id="profilePasswordNote" hidden>For your security, TreeTalk AI stores a one-way password hash. Your original login password cannot be displayed.</small>
+        <label class="field"><span>Age</span><input name="age" id="profileAge" type="number" min="1" max="120" placeholder="Enter your age"></label>
+        <label class="field"><span>Location</span><input name="location" maxlength="120" placeholder="City or town"></label>
+        <label class="field"><span>Occupation</span><input name="occupation" maxlength="120" placeholder="Student, designer..."></label>
+        <label class="field"><span>Public profile URL</span><input id="profilePublicUrl" type="url" readonly placeholder="Save your profile to generate a public URL"></label>
+        <button class="btn btn-ghost-dark" id="shareProfile" type="button">Copy public profile link</button>
+        <label class="field profile-bio-after-url"><span>Short bio</span><textarea name="bio" maxlength="500" rows="3" placeholder="Tell the community about yourself"></textarea></label>
+        <label class="profile-public"><input type="checkbox" name="profile_public" checked> Make my profile visible to other TreeTalk users</label>
+        <div class="profile-action-row">
+          <button class="btn btn-primary" type="submit" id="profileSave">Save changes</button>
+        </div>
+        <p class="auth-err" id="profileErr" hidden></p>
+      </form>
+    </section>
+    <section class="profile-tab-panel" id="profileTabRequests" role="tabpanel" hidden>
+      <div class="profile-section-intro"><h4>Nearby care requests</h4><p>Requests from nearby TreeTalk members who need help with a tree-care task.</p></div>
+      <div id="taskHelpInbox"><button class="btn btn-ghost-dark full" type="button" id="loadTaskHelpInbox">Check nearby care requests</button></div>
+    </section>
+    <section class="profile-tab-panel" id="profileTabMemories" role="tabpanel" hidden>
+      <div class="profile-section-intro"><h4>My adoption memories</h4><p>Your thank-you letters and videos remain available here after an adoption ends.</p></div>
+      <nav class="memory-filter-tabs" role="tablist" aria-label="Adoption memory status">
+        <button class="memory-filter-tab active" type="button" role="tab" aria-selected="true" data-memory-filter="active">Active Adoption</button>
+        <button class="memory-filter-tab" type="button" role="tab" aria-selected="false" data-memory-filter="completed">Completed Adoption</button>
+      </nav>
+      <div id="adoptionMemories"><button class="btn btn-ghost-dark full" type="button" id="loadAdoptionMemories">View my adoption memories</button></div>
+    </section>
+  </div>
+</div>
+
+<div class="busy" id="busy" hidden><div class="spinner"></div><p id="busyText">Working…</p></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/static/js/app.js?v=20261213-profile-layout-hero-memory-v2"></script>
+</body>
+</html>

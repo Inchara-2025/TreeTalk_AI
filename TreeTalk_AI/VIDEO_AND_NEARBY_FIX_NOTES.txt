@@ -1,0 +1,21 @@
+TreeTalk AI - Video Settings and Nearby Tree Layout Fix
+
+Changes in this update:
+1. Nearby > Available for adoption now uses a single-column list at desktop and mobile sizes. Trees appear one per row.
+2. The available-for-adoption API already filters out trees with an active main guardian and sorts the remaining trees by increasing GPS distance. The frontend keeps a stable nearest-first sort.
+3. Thank-you video generation now applies the selected personality to translated narration as well as English narration.
+4. Edge TTS now receives personality-specific rate and pitch settings. If Edge TTS is unavailable, gTTS still uses the selected language and FFmpeg applies a subtle personality-specific delivery adjustment.
+5. Frontend asset version strings were updated so the browser loads the new CSS/JS rather than a cached copy.
+
+Run instructions (Windows PowerShell, from the TreeTalk_AI folder):
+  .venv\Scripts\Activate.ps1
+  python -m pip install -r requirements.txt
+  python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+
+If port 8000 is already in use, stop the previous TreeTalk server before starting another instance.
+After starting, open http://127.0.0.1:8000 and press Ctrl+F5 once.
+
+Notes:
+- Video narration requires an internet connection for Edge TTS/gTTS and, for non-English script translation, a configured Gemini/Ollama provider.
+- FFmpeg can be found on PATH or supplied by imageio-ffmpeg from requirements.txt.
+- Available-tree distances depend on browser GPS permission and the registered coordinates.

@@ -1,0 +1,23 @@
+TreeTalk AI - AI Setup (Gemini, with optional local Ollama chat)
+=================================================================
+
+Tree image identification uses Google's Gemini API for faster image analysis.
+Tree chat remains local through Ollama. Internet access is required for Gemini image analysis.
+
+1. Install and open Ollama.
+2. In Command Prompt, run: ollama pull qwen2.5vl:3b
+3. Copy .env.example to .env if .env does not already exist.
+4. Create a Gemini API key in Google AI Studio and add it to GEMINI_API_KEY in .env.
+   Do not share the key or upload your real .env file.
+5. Set AI_PROVIDER=hybrid for Gemini images + Ollama chat (the default .env.example uses AI_PROVIDER=gemini, which needs no Ollama). The backend lists available Gemini Flash models, prefers Flash-Lite,
+   caches the model list for 30 minutes, and falls back to another listed Flash model if needed.
+6. Start the app using START.bat.
+7. Open http://127.0.0.1:8000/health to see the configured provider and the last model used.
+
+Performance notes
+-----------------
+- Images are resized to at most 1024 x 1024 and JPEG-compressed before upload.
+- Tree identification is sent in one Gemini request (including any additional photos).
+- Gemini is cloud-based; actual time depends on internet speed, API availability and quota.
+- Ollama is used for chat, not the slow vision-identification step.
+- The displayed model is the model reported by Gemini after a successful response, not a guess.

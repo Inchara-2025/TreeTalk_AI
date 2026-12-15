@@ -1,0 +1,28 @@
+TreeTalk AI database and upload persistence
+===========================================
+
+The SQLite database AND all uploaded media (tree photos, proof photos, profile photos,
+thank-you videos) are stored outside the extracted project folder, in ONE shared folder:
+
+  Windows : %LOCALAPPDATA%\TreeTalkAI\           (treetalk.db, uploads\)
+  Linux/Mac: ~/.local/share/TreeTalkAI/          (or $XDG_DATA_HOME/TreeTalkAI/)
+
+Set TREETALK_DATA_DIR in .env to use a different folder.
+
+New ZIP downloads and extractions reuse this folder, so accounts, trees and photos are kept.
+
+FIXED in this version: photos and videos were being saved to <project>\uploads while the web
+server read them from the data folder above, so newly registered tree photos, proof photos and
+thank-you videos showed as broken images / 404. Everything now uses the same folder. Files that an
+older version left in <project>\uploads or <project>\treetalk.db are copied (never overwritten) into
+the data folder at startup.
+
+If you already have user accounts in an older project folder, copy that folder's treetalk.db to
+the data folder BEFORE starting this version (do not replace an existing database without a backup).
+
+Older databases are upgraded automatically at startup: any column the application needs but the
+database lacks is added, and nothing is deleted. SQLite runs in WAL mode (you may see
+treetalk.db-wal and treetalk.db-shm next to the database: that is normal; back up all three together).
+
+If MySQL is configured in .env (DB_HOST and DB_NAME) and reachable, the application uses MySQL
+instead. Uploaded media always stays in the data folder above.

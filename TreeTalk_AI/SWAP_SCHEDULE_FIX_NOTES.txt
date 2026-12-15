@@ -1,0 +1,23 @@
+TreeTalk AI - Swap / watering-schedule fix
+
+Bug: choosing "Choose Guardian to Swap" on a watering day swapped it for the other guardian's
+EARLIEST pending task of ANY kind (usually "Upload a recent photograph"). After Accept, one
+guardian ended up with two watering days and the other with none, so names on the days did not
+exchange. The tree page and the chooser also read the stale Guardian.watering_day column.
+
+Fixes
+- backend/app/routes/trees.py
+  * Swaps are like-for-like (water<->water, photo<->photo ...). The chooser shows exactly the task
+    that will be received, with its weekday.
+  * Watering day shown everywhere is read from the guardian's pending watering task (live), and the
+    adoption-time label is swapped too. New adopters pick a day from the live schedule.
+  * Only ACTIVE guardians of the tree (not ended ones, not other rows of your own account) can be
+    chosen or asked.
+  * Accept message / requester notice now name the days ("You now water on Monday ...").
+  * A swap is cancelled if either guardianship ended before the answer.
+  * POST /tasks/{id}/assign (gave a task away without consent) now returns 410.
+- frontend/static/js/app.js
+  * Tree page "Weekly watering schedule" uses the live schedule.
+  * Chooser card shows the day you would take and the day you give up.
+  * Open dashboards refresh every 12s (when no chooser is open) so the requester sees the accept /
+    decline and the new names without reloading.
